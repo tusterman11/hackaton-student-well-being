@@ -232,9 +232,9 @@ All entries below are from the same tool and date unless stated otherwise: Claud
 - **Date:** 2026-11-28
 - **Who:** Matheus Epifanio de Souza
 - **Tool:** GitHub Copilot in VS Code
-- **Prompt / purpose:** Improve the user feedback during hydration after login, especially on slow connections, by showing a progress indicator and disabling interactions until hydration is complete.
-- **What the AI generated:** Added a hydration progress indicator to the login and registration flows, shown while the app fetches and applies the user’s data. The indicator is a simple text-based progress message for now. Interactions are disabled until hydration finishes, with a temporary cursor change to indicate the loading state.
-- **What the team reviewed / changed:** The user confirmed the need for better hydration feedback and approved the simple progress indicator approach. Further UI/UX improvements can be made later based on testing and feedback.
+- **Prompt / purpose:** Investigate why a registered water amount did not increase today's hydration total or percentage.
+- **What the AI generated:** Added normalized date handling in `frontend/src/components/PersonalViews.jsx` for ISO timestamps, PostgreSQL dates, and Brazilian date strings. Today's total now uses `date` and falls back to `created_at`, and a front-end test verifies that 250 ml immediately updates the total and percentage.
+- **What the team reviewed / changed:** The front-end suite passed with 14 tests, including the new hydration progress test.
 - **Status:** Adopted
 
 ## Review notes

@@ -58,7 +58,7 @@ Students facing intense study routines, deadlines, and project weeks often negle
 - **Runtime:** Node.js `20.12.2` (root `.nvmrc`; backend engine requires `>=20.12.0`)
 - **Front-end tooling:** Vite `^5.4.10` (lockfile resolves `5.4.21`), Vitest `^2.1.9` (lockfile resolves `2.1.9`), React `18.3.1`, and jsdom `26.1.0`.
 - **Tests and CI:** The backend uses `node --test`; the frontend uses Vitest and Testing Library. `.github/workflows/ci.yml` runs lint, tests, and builds for both packages on pull requests and pushes to `main`.
-- **Latest local verification (27/11/2026):** Backend 11/11 tests, lint, and build passed; frontend 13/13 tests, lint, and build passed after installing from its lockfile with `npm ci`.
+- **Latest local verification (28/11/2026):** Backend 11/11 tests, lint, and build passed; frontend 14/14 tests, lint, and build passed after installing from its lockfile with `npm ci`.
 
 ## Folder structure
 
