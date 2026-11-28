@@ -227,13 +227,22 @@ Todas as entradas abaixo são da mesma ferramenta e data, salvo indicação cont
 - **O que a equipe revisou / alterou:** Matheus conferiu o resultado móvel e confirmou que a tela de login ficou melhor.
 - **Status:** Adotado
 
-### 025: Correção do progresso da hidratação
+### 025: Correção do progresso diário de água
 - **Data:** 28/11/2026
 - **Quem:** Matheus Epifanio de Souza
 - **Ferramenta:** GitHub Copilot no VS Code
-- **Prompt / objetivo:** Pedimos ajuda para corrigir o progresso da hidratação, que estava quebrando a página ao recarregar.
-- **O que a IA gerou:** Ajustes no componente `WaterIntake` para controlar o progresso da hidratação, garantindo que o valor inicial seja sempre 0 ao carregar a página e que o progresso não ultrapasse 100%. Também atualizou o texto do botão para refletir corretamente a ação de adicionar um copo de água.
-- **O que a equipe revisou / alterou:** O layout foi testado e o progresso da hidratação agora funciona conforme o esperado. A equipe deve verificar se há mais casos de uso ou componentes afetados.
+- **Prompt / objetivo:** Investigar por que um registro de água não aumentava o total diário nem a porcentagem da meta.
+- **O que a IA gerou:** Adicionou normalização de datas em `frontend/src/components/PersonalViews.jsx` para timestamps ISO, datas do PostgreSQL e datas brasileiras. O total do dia usa `date` e recorre a `created_at`; um teste confirma que 250 ml atualizam o total e a porcentagem imediatamente.
+- **O que a equipe revisou / alterou:** O caso de progresso de hidratação passou na suíte anterior de 14 testes.
+- **Status:** Adotado
+
+### 026: Normalização dos dados semanais e salvamento de humor baixo
+- **Data:** 28/11/2026
+- **Quem:** Matheus Epifanio de Souza
+- **Ferramenta:** GitHub Copilot no VS Code
+- **Prompt / objetivo:** Conferir se água e sono atualizam a tela semanal e garantir que humor ou energia baixos sejam salvos sem redirecionar automaticamente para Apoio.
+- **O que a IA gerou:** Adicionou normalização de datas em `frontend/src/components/GardenView.jsx` para o total semanal de água e o registro de sono de hoje. Removeu o redirecionamento automático para Apoio após o check-in em `frontend/src/App.jsx`. Preservou o encaminhamento para Apoio apenas na conversa. Acrescentou cobertura de água/sono semanal e humor baixo.
+- **O que a equipe revisou / alterou:** Check-ins baixos são salvos e permanecem na tela inicial. A suíte do front-end tem 15 testes e a do back-end tem 11 testes.
 - **Status:** Adotado
 
 ## Notas de revisão

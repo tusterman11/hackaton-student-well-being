@@ -228,13 +228,22 @@ All entries below are from the same tool and date unless stated otherwise: Claud
 - **What the team reviewed / changed:** Matheus reviewed the mobile result and confirmed that the login screen looked improved.
 - **Status:** Adopted
 
-### 025: Hydration progress indication
+### 025: Fixing daily hydration progress
 - **Date:** 2026-11-28
 - **Who:** Matheus Epifanio de Souza
 - **Tool:** GitHub Copilot in VS Code
 - **Prompt / purpose:** Investigate why a registered water amount did not increase today's hydration total or percentage.
-- **What the AI generated:** Added normalized date handling in `frontend/src/components/PersonalViews.jsx` for ISO timestamps, PostgreSQL dates, and Brazilian date strings. Today's total now uses `date` and falls back to `created_at`, and a front-end test verifies that 250 ml immediately updates the total and percentage.
-- **What the team reviewed / changed:** The front-end suite passed with 14 tests, including the new hydration progress test.
+- **What the AI generated:** Added normalized date handling in `frontend/src/components/PersonalViews.jsx` for ISO timestamps, PostgreSQL dates, and Brazilian date strings. Today's total uses `date` and falls back to `created_at` and a front-end test verifies 250 ml updates immediately.
+- **What the team reviewed / changed:** The hydration progress case passed in the 14-test front-end suite.
+- **Status:** Adopted
+
+### 026: Weekly data normalization and low-mood save behavior
+- **Date:** 2026-11-28
+- **Who:** Matheus Epifanio de Souza
+- **Tool:** GitHub Copilot in VS Code
+- **Prompt / purpose:** Verify that water and sleep records update the weekly view and ensure low-mood or low-energy check-ins are saved without automatically navigating to Support.
+- **What the AI generated:** Added normalized date handling to `frontend/src/components/GardenView.jsx` for weekly water totals and today's sleep count. Removed automatic Support navigation after check-in submission in `frontend/src/App.jsx`. Preserved Support routing in chat only. Added coverage for weekly water/sleep and low-mood check-ins.
+- **What the team reviewed / changed:** Low-mood check-ins now save and remain on the home screen. The front-end suite has 15 tests and the back-end suite has 11 tests.
 - **Status:** Adopted
 
 ## Review notes

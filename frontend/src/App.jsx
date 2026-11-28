@@ -300,7 +300,6 @@ export default function App() {
       checkins: [response.checkin, ...current.checkins.filter((item) => !isToday(item.created_at))]
     }));
     if (response.tip) setAiTip(response.tip);
-    if (response.showSupportAlert) setActiveTab('support');
     return response;
   }
 

@@ -115,11 +115,11 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
-  it('opens support automatically for a low-mood check-in', async () => {
+  it('saves a low-mood check-in without opening support automatically', async () => {
     const user = userEvent.setup();
     api.submitCheckin.mockResolvedValue({
       checkin: { mood: 1, energy: 2 },
-      showSupportAlert: true,
+      showSupportAlert: false,
     });
     render(<App />);
 
@@ -127,7 +127,7 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Salvar check-in de hoje' }));
 
     expect(
-      await screen.findByRole('heading', { name: 'Apoio e cuidado real' }),
+      await screen.findByRole('heading', { name: 'Como você se sente hoje?' }),
     ).toBeInTheDocument();
   });
 
@@ -348,5 +348,26 @@ describe('App', () => {
     await user.click(within(nav).getByRole('button', { name: 'Água' }));
 
     expect(screen.getByRole('heading', { name: '250 ml' })).toBeInTheDocument();
+  });
+
+  it('updates weekly water and sleep metrics with normalized dates', async () => {
+    const user = userEvent.setup();
+    const date = new Date();
+    const today = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    api.fetchWellnessData.mockResolvedValue({
+      hydrationGoalMl: 2000,
+      localImportAvailable: false,
+      hydration: [{ id: '1', amount: 250, date: `${today}T12:00:00.000Z` }],
+      habits: [],
+      sleep: [{ id: '2', bed: '23:00', wake: '07:00', quality: 4, date: `${today}T12:00:00.000Z` }]
+    });
+    render(<App />);
+
+    const nav = await screen.findByRole('navigation', { name: 'Navegação principal' });
+    await user.click(within(nav).getByRole('button', { name: 'Semana' }));
+
+    expect(screen.getByText('250 ml')).toBeInTheDocument();
+    const sleepMetric = screen.getByText('Registros de sono hoje').closest('article');
+    expect(sleepMetric).toHaveTextContent('1');
   });
 });
