@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import {
   CloudRain,
@@ -145,7 +144,7 @@ export function HomeView({
             fontSize: '1.05rem',
             marginBottom: '12px'
           }}>
-            Como está o seu céu hoje?
+            Como você se sente hoje?
           </h2>
 
           <form onSubmit={handleSubmit}>

@@ -148,7 +148,7 @@ Todas as entradas abaixo são da mesma ferramenta e data, salvo indicação cont
 
 ### 016: Configuração do Vitest e testes essenciais do front-end
 - **Data:** 25/11/2026
-- **Quem:** Equipe
+- **Quem:** Matheus Epifanio de Souza
 - **Ferramenta:** GitHub Copilot no VS Code
 - **Prompt / objetivo:** Pedimos uma análise dos testes e, depois, solicitamos apenas os testes Vitest mais necessários para o front-end.
 - **O que a IA gerou:** Um plano de testes focado, a configuração do Vitest para o projeto Vite, a configuração do Testing Library, cinco testes de integração em `src/App.test.jsx` e ajustes no script e nas dependências do projeto. Os testes cobrem navegação entre telas, envio e feedback do check-in, navegação automática para apoio em humor baixo, registro de pausas e tratamento de erro da API de conversa.
@@ -166,7 +166,7 @@ Todas as entradas abaixo são da mesma ferramenta e data, salvo indicação cont
 
 ### 018: Documentação alinhada ao projeto funcional
 - **Data:** 26/11/2026
-- **Quem:** GitHub Copilot no VS Code
+- **Quem:** Matheus Epifanio de Souza
 - **Ferramenta:** Copilot SDK
 - **Prompt / objetivo:** Atualizar a documentação do projeto para refletir a aplicação implementada e registrar claramente o workflow de CI funcional.
 - **O que a IA gerou:** Atualizou os READMEs do projeto em inglês e português, criou READMEs na raiz, atualizou o README do front-end e corrigiu nas decisões o status da implementação, a quantidade de testes, as rotas da API e as seções de CI/CD.
@@ -184,7 +184,7 @@ Todas as entradas abaixo são da mesma ferramenta e data, salvo indicação cont
 
 ### 020: Status da documentação e comportamento dos links de apoio
 - **Data:** 27/11/2026
-- **Quem:** Responsável pelo projeto
+- **Quem:** Matheus Epifanio de Souza
 - **Ferramenta:** Copilot SDK no VS Code
 - **Prompt / objetivo:** Pedimos para revisar e atualizar a documentação do projeto, incluindo esclarecer se os recursos do SAMU 192 e do CVV 188 realmente fazem ligações.
 - **O que a IA gerou:** Atualizou a documentação bilíngue do projeto e o README do front-end para refletir a arquitetura atual com PostgreSQL por conta, a quantidade atual de testes, o lembrete apenas manual e o comportamento dos links telefônicos. Os links do CVV e do SAMU usam `tel:`, exigem uma ação da pessoa e um aplicativo de chamadas compatível; o app não liga nem aciona serviços de emergência automaticamente.
@@ -202,12 +202,30 @@ Todas as entradas abaixo são da mesma ferramenta e data, salvo indicação cont
 
 ### 022: Refinamento dos prompts da Interlude e das dicas do check-in
 - **Data:** 27/11/2026
-- **Quem:** Responsável pelo projeto
+- **Quem:** Matheus Epifanio de Souza
 - **Ferramenta:** Copilot SDK no VS Code
 - **Prompt / objetivo:** Perguntamos se o system prompt da Interlude atende ao briefing do MVP de bem-estar estudantil e pedimos instruções mais claras para dicas alinhadas ao check-in, linguagem gentil, pausas curtas no campus e encaminhamento para apoio real sem conduzir atendimento.
 - **O que a IA gerou:** Revisou o prompt da conversa para explicitar o papel da assistente, o uso factual do check-in e do resumo semanal, respostas breves, uma sugestão opcional de pausa, limites não clínicos e encaminhamento para apoio. Refinou também o prompt das dicas do check-in e os textos alternativos para evitar ordens e várias tarefas na mesma sugestão. Humor baixo continua encaminhando para recursos de apoio sem gerar dica livre.
 - **O que a equipe revisou / alterou:** Conferiu o comportamento com os caminhos de humor baixo e apoio urgente do servidor. A anotação livre do check-in não é enviada ao gerador de dicas. A equipe ainda precisa revisar respostas reais do Gemini antes da apresentação; não foi feita uma chamada ao Gemini nesta mudança.
 - **Status:** Adaptado; revisão humana das respostas geradas pendente
+
+### 023: Remoção da área de Estudos
+- **Data:** 28/11/2026
+- **Quem:** Matheus Epifanio de Souza
+- **Ferramenta:** GitHub Copilot no VS Code
+- **Prompt / objetivo:** Matheus pediu a remoção da área de Estudos, pois ela não será integrada ao projeto, e solicitou que a documentação em `docs/` refletisse esse novo escopo.
+- **O que a IA gerou:** Removeu a aba e a rota de Estudos, a importação e a renderização do `StudyView` e os arquivos-fonte `StudyView.jsx` e `StudyView.css`. Atualizou os testes da navegação do front-end e alinhou a documentação bilíngue ao escopo final da apresentação. Os registros históricos de estudos permanecem intactos e não são importados nem acessíveis pela aplicação.
+- **O que a equipe revisou / alterou:** A interface ativa não oferece mais Estudos, e os registros antigos arquivados permanecem preservados em vez de serem apagados.
+- **Status:** Adotado
+
+### 024: Melhoria visual da tela de login móvel
+- **Data:** 28/11/2026
+- **Quem:** Matheus Epifanio de Souza
+- **Ferramenta:** GitHub Copilot no VS Code
+- **Prompt / objetivo:** Melhorar visualmente a tela de login em celulares, mantendo intacto o layout desktop.
+- **O que a IA gerou:** Atualizou somente os pontos de interrupção móveis da autenticação em `frontend/src/styles/theme.css`. O banner ilustrado ganhou uma composição móvel maior e mais legível, e o formulário, os campos, os links, o texto de privacidade e os espaçamentos da área segura foram ajustados para larguras de 760 px e 420 px. Os estilos desktop da autenticação e as telas após o login não foram alteradas.
+- **O que a equipe revisou / alterou:** Matheus conferiu o resultado móvel e confirmou que a tela de login ficou melhor.
+- **Status:** Adotado
 
 ## Notas de revisão
 

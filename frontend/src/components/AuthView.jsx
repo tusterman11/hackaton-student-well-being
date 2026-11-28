@@ -123,7 +123,7 @@ export function AuthView({ onAuthenticated, isDarkMode, onToggleTheme, startupEr
         <div className="auth-visual-hill auth-visual-hill-back" aria-hidden="true" />
         <div className="auth-visual-hill auth-visual-hill-front" aria-hidden="true" />
         <div className="auth-visual-copy">
-          <p>Cuide do seu ritmo. Um passo de cada vez.</p>
+          <p>Cuide de você. Um passo de cada vez.</p>
           <span>Um lembrete gentil do EntrePausas</span>
         </div>
       </aside>

@@ -5,7 +5,6 @@ import { BreaksView } from './components/BreaksView';
 import { GardenView } from './components/GardenView';
 import { SupportView } from './components/SupportView';
 import { ChatView } from './components/ChatView';
-import { StudyView } from './components/StudyView';
 import { GentleReminder } from './components/GentleReminder';
 import { PersonalViews } from './components/PersonalViews';
 import { AuthView } from './components/AuthView';
@@ -155,7 +154,7 @@ export default function App() {
   const [chatMessages, setChatMessages] = useState([WELCOME_CHAT_MESSAGE]);
   const [isChatSending, setIsChatSending] = useState(false);
   const [aiTip, setAiTip] = useState(
-    'Que tal olhar para longe por 20 segundos? Procure algo verde ou um pedaço de céu.'
+    'Que tal olhar para longe por 20 segundos?'
   );
   const [showReminder, setShowReminder] = useState(false);
   const [importPrompt, setImportPrompt] = useState(null);
@@ -393,7 +392,6 @@ export default function App() {
       )}
       {activeTab === 'breaks' && <BreaksView todayBreaks={todayBreaks} onAddBreak={handleAddBreak} />}
       {activeTab === 'garden' && <GardenView history={history} wellnessData={wellnessData} />}
-      {activeTab === 'study' && <StudyView />}
       {activeTab === 'support' && <SupportView />}
       {['hydration', 'sleep'].includes(activeTab) && (
         <PersonalViews
