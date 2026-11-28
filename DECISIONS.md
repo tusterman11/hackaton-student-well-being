@@ -16,7 +16,7 @@ Record the team's important decisions here. Each entry should be short and state
 - **Node and Vite versions:** Keep Node at `20.12.2` from `.nvmrc`. Front-end declarations are Vite `^5.4.10` (lockfile `5.4.21`) and Vitest `^2.1.9` (lockfile `2.1.9`); do not upgrade these independently of the Node compatibility requirement.
 - **Interface:** The desktop sidebar expands on hover and the mobile layout uses a compact menu button. The light/dark theme preference is stored in the browser. During development, `localhost:3000` redirects to Vite at `localhost:5173`; production serves `frontend/dist` from Express.
 - **Support and reminders:** CVV 188 and SAMU 192 are user-initiated `tel:` links; calling depends on a compatible device handler. The app does not place calls or dispatch emergency services automatically. The reminder is manual; the automatic 45–60 minute timer is not implemented. The assistant is not a professional or emergency service.
-- **CI and local verification:** `.github/workflows/ci.yml` runs install, lint, tests, and builds for both packages on pull requests and pushes to `main`. On 27/11/2026, backend tests (11/11), lint, and build passed; frontend tests (13/13), lint, and build passed.
+- **CI and local verification:** `.github/workflows/ci.yml` runs install, lint, tests, and builds for both packages on pull requests and pushes to `main`. On 28/11/2026, the front-end suite passed 14/14 tests, including the daily hydration progress case; backend and CI verification remain part of the final presentation checklist.
 
 Historical entries below record decisions and assumptions at the time; the implementation status above is the current source of truth where they differ.
 
