@@ -12,6 +12,22 @@ function localDate() {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
+function normalizeDateKey(value) {
+  if (!value) return '';
+  if (value instanceof Date) {
+    return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`;
+  }
+  const text = String(value);
+  const isoMatch = text.match(/^\d{4}-\d{2}-\d{2}/);
+  if (isoMatch) return isoMatch[0];
+  const brazilMatch = text.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})/);
+  if (brazilMatch) {
+    const [, day, month, year] = brazilMatch;
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  }
+  return text.slice(0, 10);
+}
+
 function formatDate(value) {
   if (!value) return '';
   const dateKey = value instanceof Date
@@ -128,7 +144,9 @@ function HydrationView({ records, goal, onCollectionChange, onGoalChange }) {
     setGoalDraft(goal);
   }, [goal]);
   const today = localDate();
-  const total = logs.filter((item) => item.date === today).reduce((sum, item) => sum + Number(item.amount), 0);
+  const total = logs
+    .filter((item) => normalizeDateKey(item.date ?? item.created_at) === today)
+    .reduce((sum, item) => sum + Number(item.amount), 0);
 
   async function saveGoal() {
     try {
