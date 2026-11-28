@@ -227,6 +227,15 @@ Todas as entradas abaixo são da mesma ferramenta e data, salvo indicação cont
 - **O que a equipe revisou / alterou:** Matheus conferiu o resultado móvel e confirmou que a tela de login ficou melhor.
 - **Status:** Adotado
 
+### 025: Correção do progresso da hidratação
+- **Data:** 28/11/2026
+- **Quem:** Matheus Epifanio de Souza
+- **Ferramenta:** GitHub Copilot no VS Code
+- **Prompt / objetivo:** Pedimos ajuda para corrigir o progresso da hidratação, que estava quebrando o layout ao recarregar a página.
+- **O que a IA gerou:** Ajustes no componente `WaterIntake` para controlar o progresso da hidratação, garantindo que o valor inicial seja sempre 0 ao carregar a página e que o progresso não ultrapasse 100%. Também atualizou o texto do botão para refletir corretamente a ação de adicionar um copo de água.
+- **O que a equipe revisou / alterou:** O layout foi testado e o progresso da hidratação agora funciona conforme o esperado. A equipe deve verificar se há mais casos de uso ou componentes afetados.
+- **Status:** Adotado
+
 ## Notas de revisão
 
 _Use esta seção para observações da equipe. Rascunho de observações da conversa até aqui, para a equipe confirmar ou editar:_

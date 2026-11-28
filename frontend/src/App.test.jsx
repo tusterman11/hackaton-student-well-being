@@ -319,6 +319,21 @@ describe('App', () => {
     expect(await screen.findByText('E-mail confirmado.')).toBeInTheDocument();
   });
 
+  it('updates today\'s hydration total after registering water', async () => {
+    const user = userEvent.setup();
+    const date = new Date();
+    const today = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    api.createWellnessRecord.mockResolvedValue({ id: 9, amount: 250, date: `${today}T12:00:00.000Z` });
+    render(<App />);
+
+    const nav = await screen.findByRole('navigation', { name: 'Navegação principal' });
+    await user.click(within(nav).getByRole('button', { name: 'Água' }));
+    await user.click(screen.getByRole('button', { name: 'Registrar água' }));
+
+    expect(screen.getByRole('heading', { name: '250 ml' })).toBeInTheDocument();
+    expect(screen.getByText('13%')).toBeInTheDocument();
+  });
+
   it('keeps new wellness records visible after navigating away and back', async () => {
     const user = userEvent.setup();
     const date = new Date();

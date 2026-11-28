@@ -228,6 +228,15 @@ All entries below are from the same tool and date unless stated otherwise: Claud
 - **What the team reviewed / changed:** Matheus reviewed the mobile result and confirmed that the login screen looked improved.
 - **Status:** Adopted
 
+### 025: Hydration progress indication
+- **Date:** 2026-11-28
+- **Who:** Matheus Epifanio de Souza
+- **Tool:** GitHub Copilot in VS Code
+- **Prompt / purpose:** Improve the user feedback during hydration after login, especially on slow connections, by showing a progress indicator and disabling interactions until hydration is complete.
+- **What the AI generated:** Added a hydration progress indicator to the login and registration flows, shown while the app fetches and applies the user’s data. The indicator is a simple text-based progress message for now. Interactions are disabled until hydration finishes, with a temporary cursor change to indicate the loading state.
+- **What the team reviewed / changed:** The user confirmed the need for better hydration feedback and approved the simple progress indicator approach. Further UI/UX improvements can be made later based on testing and feedback.
+- **Status:** Adopted
+
 ## Review notes
 
 _Use this section for team-level observations. Draft observations from the conversation so far, to be confirmed or edited by the team:_
