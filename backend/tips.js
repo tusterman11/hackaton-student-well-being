@@ -1,8 +1,5 @@
 const { generateText, isConfigured } = require('./gemini');
 
-// Team decision: a mood at or below this value skips the AI tip and shows support resources.
-const SUPPORT_MAX_MOOD = 2;
-
 const FALLBACK_TIPS = [
   'Que tal reservar dois minutos para alongar os ombros, se isso fizer sentido agora?',
   'Talvez uma pausa para beber água caiba bem neste momento; você pode voltar à tarefa no seu ritmo.',
@@ -10,9 +7,6 @@ const FALLBACK_TIPS = [
   'Que tal experimentar três respirações lentas, sem pressa e sem precisar fazer nada perfeito?',
   'Se fizer sentido, você pode descansar os olhos olhando para algo distante por um minuto.',
 ];
-
-const SUPPORT_TIP =
-  'Seu check-in pode indicar que este é um momento difícil. Você não precisa passar por isso sozinho: se puder, converse com alguém de confiança ou veja os recursos de apoio.';
 
 const TIP_SYSTEM_PROMPT = `Você escreve dicas curtas de bem-estar para estudantes em um app de campus.
 Regras:
@@ -50,12 +44,9 @@ async function askAi({ mood, energy }) {
 
 // Only mood and energy (numbers) are sent to the AI; the free-text note never is.
 async function getTip({ mood, energy }) {
-  if (mood <= SUPPORT_MAX_MOOD) {
-    return { tip: SUPPORT_TIP, showSupport: true, source: 'safety' };
-  }
   const aiTip = await askAi({ mood, energy });
   if (aiTip) return { tip: aiTip, showSupport: false, source: 'ai' };
   return { tip: pickFallback(), showSupport: false, source: 'fallback' };
 }
 
-module.exports = { getTip, SUPPORT_MAX_MOOD };
+module.exports = { getTip };

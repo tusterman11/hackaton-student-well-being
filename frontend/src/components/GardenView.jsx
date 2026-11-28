@@ -11,6 +11,20 @@ function dateKey(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
+function normalizeDateKey(value) {
+  if (!value) return '';
+  if (value instanceof Date) return dateKey(value);
+  const text = String(value);
+  const isoMatch = text.match(/^\d{4}-\d{2}-\d{2}/);
+  if (isoMatch) return isoMatch[0];
+  const brazilMatch = text.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})/);
+  if (brazilMatch) {
+    const [, day, month, year] = brazilMatch;
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  }
+  return text.slice(0, 10);
+}
+
 function Metric({ icon: Icon, label, value }) {
   return <article className="card weekly-metric"><span className="icon-tile"><Icon size={19} /></span><strong>{value}</strong><span>{label}</span></article>;
 }
@@ -23,7 +37,9 @@ export function GardenView({ history, wellnessData }) {
       const key = dateKey(date);
       const checkins = history.checkins.filter((item) => localDateKey(item.created_at) === key);
       const pauses = history.pauses.filter((item) => localDateKey(item.created_at) === key).length;
-      const water = wellnessData.hydration.filter((item) => item.date === key).reduce((total, item) => total + Number(item.amount), 0);
+      const water = wellnessData.hydration
+        .filter((item) => normalizeDateKey(item.date ?? item.created_at) === key)
+        .reduce((total, item) => total + Number(item.amount), 0);
       return {
         key,
         label: date.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''),
@@ -39,7 +55,9 @@ export function GardenView({ history, wellnessData }) {
   const totalPauses = days.reduce((total, day) => total + day.pauses, 0);
   const totalWater = days.reduce((total, day) => total + day.water, 0);
   const todayKey = dateKey(new Date());
-  const sleepCount = wellnessData.sleep.filter((item) => item.date === todayKey).length;
+  const sleepCount = wellnessData.sleep
+    .filter((item) => normalizeDateKey(item.date ?? item.created_at) === todayKey)
+    .length;
   const averageEnergy = checkins.length
     ? (checkins.reduce((total, item) => total + item.energy, 0) / checkins.length).toFixed(1)
     : '—';

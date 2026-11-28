@@ -58,7 +58,7 @@ Estudantes que enfrentam rotinas intensas de estudo, prazos e semanas de projeto
 - **Runtime:** Node.js `20.12.2` (definido em `.nvmrc`; o back-end exige `>=20.12.0`)
 - **Ferramentas do front-end:** Vite `^5.4.10` (lockfile resolve `5.4.21`), Vitest `^2.1.9` (lockfile resolve `2.1.9`), React `18.3.1` e jsdom `26.1.0`.
 - **Testes e CI:** O back-end usa `node --test`; o front-end usa Vitest e Testing Library. `.github/workflows/ci.yml` executa lint, testes e builds dos dois pacotes em pull requests e pushes para `main`.
-- **Última verificação local (28/11/2026):** Back-end: 11/11 testes, lint e build passaram. Front-end: 14/14 testes, lint e build passaram após instalar pelo lockfile com `npm ci`.
+- **Última verificação local (28/11/2026):** Back-end: 11/11 testes, lint e build passaram. Front-end: 15/15 testes, lint e build passaram após instalar pelo lockfile com `npm ci`.
 - **CI:** `.github/workflows/ci.yml` executa lint, testes e builds dos dois pacotes em pull requests e pushes na `main`.
 
 ## Como executar
