@@ -46,7 +46,7 @@ Estudantes que enfrentam rotinas intensas de estudo, prazos e semanas de projeto
 - **Desenvolvimento local:** A raiz do back-end redireciona `http://localhost:3000` para o Vite em `http://localhost:5173`; o Vite encaminha `/api` ao back-end. Em produção, o Express serve `frontend/dist`.
 - **Apoio e lembretes:** Os links para CVV 188 e SAMU 192 usam `tel:` e só iniciam o fluxo de chamada após uma ação da pessoa. A chamada depende de um aplicativo compatível no dispositivo; o app não liga nem aciona serviços de emergência automaticamente. O lembrete pode ser aberto manualmente; o temporizador automático de 45 a 60 minutos ainda não foi implementado. A assistente não é profissional de saúde nem serviço de emergência.
 - **Verificação de serviços externos:** O envio real por SMTP, uma chamada ao Gemini com chave válida e a implantação de produção no Render/PostgreSQL ainda precisam ser verificados com credenciais e ambiente reais.
-- **Escopo simplificado para apresentação:** Diário e Estudos continuam fora da interface e das rotas ativas. A aba Metas permite criar objetivos pessoais, registrar a conclusão diária e acompanhar o progresso sem rankings ou cobranças.
+- **Escopo simplificado para apresentação:** Diário e Estudos continuam fora da interface, dos componentes-fonte, dos estilos e das rotas ativas.
 
 ## Stack
 
@@ -60,61 +60,6 @@ Estudantes que enfrentam rotinas intensas de estudo, prazos e semanas de projeto
 - **Testes e CI:** O back-end usa `node --test`; o front-end usa Vitest e Testing Library. `.github/workflows/ci.yml` executa lint, testes e builds dos dois pacotes em pull requests e pushes para `main`.
 - **Última verificação local (27/11/2026):** Back-end: 11/11 testes, lint e build passaram. Front-end: 13/13 testes, lint e build passaram após instalar pelo lockfile com `npm ci`.
 - **CI:** `.github/workflows/ci.yml` executa lint, testes e builds dos dois pacotes em pull requests e pushes na `main`.
-
-## Estrutura de pastas
-
-```text
-/
-├── .gitignore
-├── .nvmrc
-├── backend/
-│   ├── .env.example
-│   ├── eslint.config.js
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── server.js
-│   └── server.test.js
-├── docs/
-│   ├── AI_LOG.md
-│   ├── AI_LOG.pt-BR.md
-│   ├── BRIEFING.md
-│   ├── BRIEFING.pt-BR.md
-│   ├── DECISIONS.md
-│   ├── DECISIONS.pt-BR.md
-│   ├── README.md
-│   └── README.pt-BR.md
-├── frontend/
-│   ├── .gitignore
-│   ├── README.md
-│   ├── eslint.config.js
-│   ├── index.html
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── public/
-│   │   └── vite.svg
-│   ├── src/
-│   │   ├── assets/
-│   │   │   └── react.svg
-│   │   ├── components/
-│   │   │   ├── BottomNav.jsx
-│   │   │   ├── BreaksView.jsx
-│   │   │   ├── ChatView.jsx
-│   │   │   ├── GardenView.jsx
-│   │   │   ├── GentleReminder.jsx
-│   │   │   ├── HomeView.jsx
-│   │   │   └── SupportView.jsx
-│   │   ├── services/
-│   │   │   └── api.js
-│   │   ├── styles/
-│   │   │   └── theme.css
-│   │   ├── utils/
-│   │   │   └── deviceId.js
-│   │   ├── App.css
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   └── vite.config.js
-```
 
 ## Como executar
 

@@ -58,10 +58,7 @@ describe('App', () => {
     const nav = await screen.findByRole('navigation', { name: 'Navegação principal' });
     expect(within(nav).queryByRole('button', { name: 'Diário' })).not.toBeInTheDocument();
     expect(within(nav).getByRole('button', { name: 'Metas' })).toBeInTheDocument();
-    expect(within(nav).getByRole('button', { name: 'Estudos' })).toBeInTheDocument();
-
-    await user.click(within(nav).getByRole('button', { name: 'Estudos' }));
-    expect(screen.getByRole('heading', { name: 'Rotina de estudos' })).toBeInTheDocument();
+    expect(within(nav).queryByRole('button', { name: 'Estudos' })).not.toBeInTheDocument();
 
     await user.click(within(nav).getByRole('button', { name: 'Metas' }));
     expect(screen.getByRole('heading', { name: 'Metas e hábitos' })).toBeInTheDocument();
@@ -273,18 +270,18 @@ describe('App', () => {
     expect(passwordInput).toHaveAttribute('type', 'password');
     await user.click(screen.getByRole('button', { name: 'Entre na sua conta' }));
 
-    expect(await screen.findByRole('heading', { name: 'Como está o seu céu hoje?' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Como você se sente hoje?' })).toBeInTheDocument();
     expect(api.loginAccount).toHaveBeenCalledWith('new@example.test', 'a-long-test-password-2026');
   });
 
   it('clears private account data when the session expires', async () => {
     render(<App />);
-    expect(await screen.findByRole('heading', { name: 'Como está o seu céu hoje?' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Como você se sente hoje?' })).toBeInTheDocument();
 
     act(() => window.dispatchEvent(new Event('entrepausas:session-expired')));
 
     expect(await screen.findByRole('heading', { name: 'Entre na sua conta' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Como está o seu céu hoje?' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Como você se sente hoje?' })).not.toBeInTheDocument();
   });
 
   it('creates an account by email and offers to resend the verification link', async () => {

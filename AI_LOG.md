@@ -78,6 +78,7 @@ All entries below are from the same tool and date unless stated otherwise: Claud
 - **Date:** 2026-11-24
 - **Who:** Tech Lead
 - **Tool:** Claude (Claude Sonnet 5.5, claude.ai chat)
+- **Context:** Project briefing and README template (Student well-being theme) were shared with the AI.
 - **Prompt / purpose:** Asked for the simplest possible version, in any language, using what we already know (JavaScript and a little SQLite), and asked whether TypeScript was possible.
 - **What the AI generated:** A simple setup with plain JavaScript, Express, `better-sqlite3`, Node's built-in test runner and an ESLint config, plus the point that TypeScript only needs a working Node.
 - **What the team reviewed / changed:** We chose JavaScript (no TypeScript), Express and SQLite with plain SQL.
@@ -148,7 +149,7 @@ All entries below are from the same tool and date unless stated otherwise: Claud
 
 ### 016: Vitest setup and essential front-end tests
 - **Date:** 2026-11-25
-- **Who:** Team
+- **Who:** Matheus Epifanio de Souza
 - **Tool:** GitHub Copilot in VS Code
 - **Prompt / purpose:** Asked for a test analysis and then requested only the most necessary Vitest tests for the front end.
 - **What the AI generated:** A focused test plan, Vitest configuration for the Vite project, Testing Library setup, five integration tests in `src/App.test.jsx`, and package-script and dependency adjustments. The tests cover main-view navigation, check-in submission and feedback, automatic support navigation for low mood, break registration, and chat API error handling.
@@ -166,7 +167,7 @@ All entries below are from the same tool and date unless stated otherwise: Claud
 
 ### 018: Documentation aligned with the working project
 - **Date:** 2026-11-26
-- **Who:** GitHub Copilot in VS Code
+- **Who:** Matheus Epifanio de Souza
 - **Tool:** Copilot SDK
 - **Prompt / purpose:** Update project documentation to match the implemented application and explicitly document the working CI workflow.
 - **What the AI generated:** Updated the English and Portuguese project READMEs, added root READMEs, updated the front-end README, and corrected the implementation status, test counts, API routes, and CI/CD sections in the documentation.
@@ -184,7 +185,7 @@ All entries below are from the same tool and date unless stated otherwise: Claud
 
 ### 020: Documentation status and support-call behavior
 - **Date:** 2026-11-27
-- **Who:** Project maintainer
+- **Who:** Matheus Epifanio de Souza
 - **Tool:** Copilot SDK in VS Code
 - **Prompt / purpose:** Asked to review and update the project documentation, including clarifying whether the SAMU 192 and CVV 188 features actually place calls.
 - **What the AI generated:** Updated bilingual project/decision documentation and the front-end README to reflect the PostgreSQL account architecture, current test counts, manual-only reminder, and the behavior of support phone links. The CVV and SAMU links are `tel:` links that require a user action and a compatible device call handler; the app does not automatically call or dispatch emergency services.
@@ -202,12 +203,30 @@ All entries below are from the same tool and date unless stated otherwise: Claud
 
 ### 022: Refining Interlude's prompts and check-in tips
 - **Date:** 2026-11-27
-- **Who:** Project maintainer
+- **Who:** Matheus Epifanio de Souza
 - **Tool:** Copilot SDK in VS Code
 - **Prompt / purpose:** Asked whether Interlude's system prompt meets the student well-being MVP brief and requested clearer guidance for check-in-based tips, gentle language, short campus breaks, and referral to real support without conducting care.
 - **What the AI generated:** Revised the chat system prompt to make its role, use of factual check-in/weekly context, brief response style, optional single pause suggestion, non-clinical limits, and support-routing guidance explicit. Refined the check-in tip prompt and fallback messages to avoid commands and stacked activities. Low mood still routes to support resources without generating a free-form tip.
 - **What the team reviewed / changed:** Confirmed the behavior against the server's low-mood and urgent-support paths. The free-text check-in note is not sent to the tip generator. The team still needs to review real Gemini outputs before the presentation; no live Gemini request was run for this change.
 - **Status:** Adapted; human review of generated responses pending
+
+### 023: Removing the Studies feature
+- **Date:** 2026-11-28
+- **Who:** Matheus Epifanio de Souza
+- **Tool:** GitHub Copilot in VS Code
+- **Prompt / purpose:** Matheus requested removal of the Studies feature because it will no longer be integrated into the project and also requested that the main documentation reflect this scope.
+- **What the AI generated:** Removed the Studies tab and route, the `StudyView` import and rendering branch, and the `StudyView.jsx` and `StudyView.css` source files. Updated frontend navigation tests and aligned bilingual documentation with the final presentation scope. Historical archived study records remain untouched and are not imported or accessible through the app.
+- **What the team reviewed / changed:** The active interface no longer exposes Studies, and old archived records remain preserved rather than deleted.
+- **Status:** Adopted
+
+### 024: Mobile login visual improvement
+- **Date:** 2026-11-28
+- **Who:** Matheus Epifanio de Souza
+- **Tool:** GitHub Copilot in VS Code
+- **Prompt / purpose:** Refine the login screen visually on mobile while keeping the desktop layout unchanged.
+- **What the AI generated:** Updated only the authentication mobile breakpoints in `frontend/src/styles/theme.css`. The illustration banner received a larger, more readable mobile composition, and the form, fields, links, privacy text, and safe-area spacing were adjusted for 760 px and 420 px widths. Desktop authentication styles and post-login screens were unchanged.
+- **What the team reviewed / changed:** Matheus reviewed the mobile result and confirmed that the login screen looked improved.
+- **Status:** Adopted
 
 ## Review notes
 

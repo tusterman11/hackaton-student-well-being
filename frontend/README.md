@@ -9,9 +9,9 @@ React + Vite application for the EntrePausas student well-being experience.
 - Garden-style weekly summary
 - Interlude chat
 - Support resources
-- Water, journal, habits, sleep and study views
+- Water, habits, and sleep views
 
-The check-in and break services call the Express API. Water, journal, habits, sleep and study entries are stored in browser `localStorage`; they are not sent to the server.
+The check-in and break services call the Express API. Supported wellness entries are account-scoped or stored in browser `localStorage` according to the active implementation. Old journal and study data are not exposed or migrated.
 
 ## Development
 
