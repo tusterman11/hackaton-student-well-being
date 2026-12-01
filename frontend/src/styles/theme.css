@@ -100,8 +100,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .habit-list label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 .completed { color: var(--text-muted); text-decoration: line-through; }
 .rating-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.rating-row button { display: grid; gap: 2px; justify-items: center; padding: 10px 5px; border: 1px solid var(--border-light); border-radius: 12px; background: #fff; cursor: pointer; }
-.rating-row button.selected { color: var(--accent-green); border-color: var(--accent-green); background: var(--bg-sage-soft); }
+.rating-row button { display: grid; gap: 2px; justify-items: center; padding: 10px 5px; border: 1px solid var(--border-light); border-radius: 12px; background: #fff; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.rating-row button.selected { color: var(--accent-green); border-color: var(--accent-green); background: var(--bg-sage-soft); box-shadow: inset 0 0 0 1px var(--accent-green); }
 .rating-row small { color: var(--text-secondary); font-size: .68rem; }
 fieldset { border: 0; } fieldset legend { font-size: .87rem; font-weight: 650; }
 .chat-page { display: flex; flex-direction: column; gap: 12px; height: calc(100dvh - 24px); }
@@ -258,6 +258,7 @@ fieldset { border: 0; } fieldset legend { font-size: .87rem; font-weight: 650; }
 .app-shell[data-theme='dark'] .chat-quick-row button,
 .app-shell[data-theme='dark'] .chat-support-links a,
 .app-shell[data-theme='dark'] .chat-support-links button { color: var(--text-secondary); background: #202d27; border-color: var(--border-light); }
+.app-shell[data-theme='dark'] .rating-row button.selected { color: var(--accent-green); background: var(--bg-sage-soft); border-color: var(--accent-green); box-shadow: inset 0 0 0 1px var(--accent-green); }
 .app-shell[data-theme='dark'] .entry-list article { border-color: var(--border-light); background: #202d27; }
 .app-shell[data-theme='dark'] .water-cups span { border-color: var(--border-light); }
 .app-shell[data-theme='dark'] .notice { color: #b5ddcd; }

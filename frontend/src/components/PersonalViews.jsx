@@ -200,7 +200,7 @@ function SleepView({ records, onCollectionChange }) {
     <form className="card form-stack" onSubmit={async (event) => { event.preventDefault(); await add({ bed, wake, quality, date: localDate() }); }}>
       <span className="eyebrow">Novo registro</span><h2><Moon size={20} /> Anote sua noite</h2>
       <div className="two-column"><label>Horário de dormir<input type="time" value={bed} onChange={(event) => setBed(event.target.value)} required /></label><label>Horário de acordar<input type="time" value={wake} onChange={(event) => setWake(event.target.value)} required /></label></div>
-      <fieldset><legend>Como você percebeu a qualidade do sono?</legend><div className="rating-row">{['Muito difícil', 'Difícil', 'Mais ou menos', 'Boa', 'Muito boa'].map((label, index) => <button type="button" className={quality === index + 1 ? 'selected' : ''} key={label} onClick={() => setQuality(index + 1)}><strong>{index + 1}</strong><small>{label}</small></button>)}</div></fieldset>
+      <fieldset><legend>Como você percebeu a qualidade do sono?</legend><div className="rating-row">{['Muito difícil', 'Difícil', 'Mais ou menos', 'Boa', 'Muito boa'].map((label, index) => <button type="button" className={quality === index + 1 ? 'selected' : ''} aria-pressed={quality === index + 1} key={label} onClick={() => setQuality(index + 1)}><strong>{index + 1}</strong><small>{label}</small></button>)}</div></fieldset>
       <RequestError>{error}</RequestError>
       <div className="form-footer"><small className="muted">A data de hoje será adicionada automaticamente.</small><button type="submit" className="btn-primary">Salvar registro</button></div>
     </form>
